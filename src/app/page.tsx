@@ -74,7 +74,7 @@ export default function Home() {
               Mood Playlist
             </h1>
             <p className="text-gray-500 text-lg">
-              Tell me how you're feeling, and I'll find songs that understand.
+              Tell me how you&apos;re feeling, and I&apos;ll find songs that understand.
             </p>
           </div>
 

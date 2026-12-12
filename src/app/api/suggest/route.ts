@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextRequest, NextResponse } from "next/server";
-import { MoodResponse } from "@/lib/types";
+import { parseMoodResponse } from "@/lib/parse-mood";
 
 const client = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
     }
 
     const message = await client.messages.create({
-      model: "claude-sonnet-4-20250514",
+      model: process.env.ANTHROPIC_MODEL ?? "claude-sonnet-5-5",
       max_tokens: 1024,
       messages: [
         {
@@ -56,7 +56,7 @@ Respond ONLY with valid JSON in this exact format:
       );
     }
 
-    const parsed: MoodResponse = JSON.parse(content.text);
+    const parsed = parseMoodResponse(content.text);
     return NextResponse.json(parsed);
   } catch (error) {
     console.error("Failed to get suggestions:", error);
